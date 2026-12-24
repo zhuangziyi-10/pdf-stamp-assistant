@@ -1,0 +1,82 @@
+#inkdesk .layout{grid-template-columns:154px minmax(0,1fr) 300px}
+#inkdesk .top{flex-wrap:nowrap;gap:8px}
+#inkdesk .top .tools{flex-wrap:nowrap;gap:6px}
+#inkdesk .brand{white-space:nowrap}
+#inkdesk .top .brand small{font-weight:500}
+#inkdesk .rail{padding:9px 8px}
+#inkdesk .railTabs{position:sticky;top:-9px;z-index:2;box-shadow:0 0 0 7px var(--tray);background:#e7edf1}
+#inkdesk .railTabs button{min-height:29px;font-size:13px}
+#inkdesk .railTabs button[aria-pressed=true]{color:var(--jade)}
+#total{margin:12px 0 0}
+#inkdesk .rail .sealItem{display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px;margin:10px 0;width:100%;white-space:normal;font-size:12px;color:var(--quiet)}
+#inkdesk .sealItem img{width:64px;height:64px;object-fit:contain}
+#inkdesk .sealItem :is(strong,span){width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#inkdesk .sealItem strong{color:var(--ink)}
+#inkdesk .sealItem[aria-pressed=true]{border-color:var(--jade);background:var(--active)}
+#inkdesk .sealItem b{font-weight:500;color:var(--warn)}
+#inkdesk .paper .pinned.active{outline:2px dashed #b97823}
+#inkdesk .paper .pinned{cursor:default}
+#inkdesk .paper .pinned b{display:none}
+#inkdesk .alignBar{padding:4px 13px;background:#f5f9fa;font-size:12px;min-height:34px;color:var(--quiet);border-bottom:1px solid var(--hair)}
+#inkdesk .alignBar .tiny{padding:1px 5px;min-height:22px}
+#inkdesk .bar .row{gap:5px}
+#inkdesk .documentRow{min-width:0;flex:1}
+#inkdesk #files{flex:1;min-width:0;max-width:250px;overflow:hidden;text-overflow:ellipsis}
+#inkdesk .attr{padding:0 14px}
+#inkdesk .attr .group{padding:10px 0}
+#inkdesk .attr .adjust{margin-top:9px}
+#inkdesk #stampActions,#inkdesk .alignButtons{gap:4px}
+#inkdesk #stampActions button,#inkdesk .alignButtons button{flex:1;padding:5px}
+#inkdesk #stampActions #lock{color:var(--quiet);background:var(--tray)}
+#inkdesk #pin.light{color:#8a510d;background:#fff0d7}
+#inkdesk .foot{flex-wrap:nowrap}
+#inkdesk #statusBar{gap:14px;padding:5px 14px;white-space:nowrap}
+#inkdesk #position{min-width:129px}
+#inkdesk #dirty{color:#975300}
+#inkdesk #msg{border-left:1px solid var(--hair);padding-left:12px}
+#zoomPct{width:38px;text-align:center;font-size:12px;color:var(--quiet)}
+#rulers,#vertical,#horizontal{position:absolute;pointer-events:none;z-index:3}
+#rulers{inset:0;overflow:hidden}
+#vertical{top:0;bottom:0;left:50%;border-left:1px dashed #1e78c1a8}
+#horizontal{left:0;right:0;top:50%;border-top:1px dashed #1e78c1a8}
+#rulers .aligned{border-color:#0a937c;border-style:solid;border-width:1px}
+#distance{position:absolute;left:50%;transform:translateX(-50%);min-width:max-content;font-size:11px;padding:4px 7px;border-radius:5px;background:#193846e8;color:#fff}
+#inkdesk #contextMenu{position:fixed;z-index:12;min-width:138px;padding:5px;border-radius:10px;background:white;border:1px solid var(--hair);box-shadow:0 5px 22px #15323f35}
+#inkdesk #contextMenu button{display:flex;width:100%;text-align:left;justify-content:start;border:0;padding:6px 12px}
+#inkdesk .danger{color:#aa3c2b}
+#inkdesk .recent{padding:10px;background:var(--tray);border-radius:9px;margin-bottom:12px;flex-wrap:wrap}
+#inkdesk .recentSeal img{width:30px;height:30px;object-fit:contain}
+#inkdesk .recentSeal span{max-width:92px;overflow:hidden;text-overflow:ellipsis}
+#inkdesk .recentSeal{padding:4px 8px;gap:6px}
+#inkdesk dialog:has(.preTable),#inkdesk dialog:has(.proofStage){width:min(1080px,96vw);max-height:94vh}
+#inkdesk .preTable{table-layout:fixed}
+#inkdesk .preTable :is(th,td){padding:8px 7px}
+#inkdesk .preTable th:nth-child(1){width:50px}
+#inkdesk .preTable th:nth-child(2){width:120px}
+#inkdesk .preTable th:nth-child(4){width:13%}
+#inkdesk .preTable th:nth-child(5){width:17%}
+#inkdesk .preTable th:nth-child(6){width:106px}
+#inkdesk .preTable tbody tr:has(.selected:not(:checked)){background:#f6f8fa;color:var(--quiet)}
+#inkdesk .preTable .proofButton{width:96px;height:104px;display:flex;padding:3px;background:#e9eef3;cursor:zoom-in;font-size:12px;white-space:normal}
+#inkdesk .proofButton img{max-width:100%;max-height:100%;box-shadow:0 1px 4px #132d3c26}
+#inkdesk .proofCell .sub{margin:4px 0 0}
+#inkdesk .confirmStrip{background:white;border-top:1px solid var(--hair);position:sticky;bottom:-22px;margin:0 -4px -12px!important;padding:14px 4px;flex-wrap:wrap}
+#inkdesk .proofStage{height:60vh;overflow:auto;background:#e4eaf0;text-align:center;color:var(--quiet);border-radius:8px}
+#inkdesk .proofStage img{display:block;margin:auto;max-width:100%;max-height:100%;cursor:zoom-in}
+#inkdesk .proofStage img.expanded{max-width:none;max-height:none;cursor:zoom-out}
+#inkdesk .logTable{margin-top:12px;table-layout:fixed}
+#inkdesk .logTable th:first-child{width:180px}
+#inkdesk .logTable th:last-child{width:86px}
+#inkdesk dialog h2{overflow-wrap:anywhere;min-width:0}
+@media(max-width:1110px){
+ #inkdesk .top{padding:8px 10px}
+ #inkdesk .top button{font-size:12px;padding:6px 8px}
+ #inkdesk .layout{grid-template-columns:136px minmax(0,1fr) 277px}
+ #inkdesk .attr{padding:0 10px}
+ #inkdesk .bar{padding:7px 8px}
+ #inkdesk .bar .row{gap:3px}
+ #inkdesk .brand{font-size:15px}
+ #inkdesk .top .tools{gap:4px}
+ #inkdesk .railTabs button{padding:4px}
+ #inkdesk .foot{padding:6px 8px}
+}

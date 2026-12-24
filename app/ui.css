@@ -1,0 +1,106 @@
+body{margin:0}#inkdesk{height:100vh;display:flex;flex-direction:column;min-width:930px;border:0;border-radius:0;color-scheme:light}
+#inkdesk .layout{min-height:0;flex:1;grid-template-columns:142px minmax(0,1fr) 286px}
+#inkdesk .rail,#inkdesk .attr,#desk{overflow:auto}
+#inkdesk .space{min-height:0}
+#desk{flex:1;position:relative;padding:20px;background:#e4eaf0}
+#inkdesk .paper{margin:auto;overflow:hidden}
+#sheet,#marks{position:absolute;inset:0;width:100%;height:100%}
+#inkdesk .paper .onpaper:not(.active){outline:none}
+#inkdesk .paper .onpaper:not(.active) b{display:none}
+#inkdesk .paper .onpaper img{display:block;width:100%;height:100%;pointer-events:none}
+#inkdesk .mini{width:88px;display:block}
+#inkdesk .thumb{width:110px}
+#inkdesk .top{padding:11px 16px}
+#inkdesk .group{padding:12px 0}
+#inkdesk .head{margin-bottom:9px}
+#inkdesk .asset .check{flex-shrink:0}
+#sample{object-fit:contain}
+#name,#files,#msg{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+#msg{max-width:78%}
+#welcome{text-align:center;position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);width:85%;color:#425668}
+#welcome h2{margin:20px 0 4px;font-size:23px;color:#24384a}
+#welcome p{margin:8px 0 24px}
+#welcome button{padding:11px 24px;margin-bottom:15px}
+#inkdesk dialog{border:0;border-radius:14px;padding:22px;width:min(920px,93vw);color:var(--ink);max-height:90vh;box-shadow:0 20px 60px #081c3130}
+#inkdesk dialog::backdrop{background:#10203366}
+#inkdesk dialog h2{margin:0;font-size:19px}
+#inkdesk dialog .spread{margin-bottom:12px}
+#inkdesk dialog .tools{margin:12px 0}
+#inkdesk dialog small{color:var(--quiet);font-size:12px}
+#inkdesk dialog input:not([type=checkbox],[type=range]),#range{border:1px solid var(--hair);border-radius:6px;padding:8px}
+#range{width:100%;margin-top:8px}
+#inkdesk table{width:100%;border-collapse:collapse;text-align:left;font-size:13px}
+#inkdesk td,#inkdesk th{padding:11px 6px;border-bottom:1px solid var(--hair);overflow-wrap:anywhere}
+#inkdesk th{background:#f4f7fa}
+#inkdesk .path{overflow-wrap:anywhere;color:#617286;font-size:12px;margin:5px 0}
+#inkdesk .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:10px}
+#inkdesk .tile{padding:10px;border:1px solid var(--hair);border-radius:9px;overflow-wrap:anywhere}
+#inkdesk .tile img{height:115px;width:100%;object-fit:contain;cursor:pointer}
+#inkdesk .tile .tools{gap:4px}
+#inkdesk .tile button{padding:5px;font-size:12px}
+#inkdesk .cutbox>div{text-align:center}
+#inkdesk canvas{max-width:100%;max-height:45vh;cursor:crosshair;touch-action:none}
+#inkdesk .prop{padding:10px;background:#f2f7f7;border-radius:8px;margin:10px 0}
+#inkdesk #toast{position:absolute;bottom:52px;left:50%;transform:translateX(-50%);padding:10px 18px;background:#183946;color:white;border-radius:8px;z-index:10}
+#inkdesk .error{color:#9c450e;white-space:pre-wrap;overflow-wrap:anywhere}
+#inkdesk input[type=checkbox]{vertical-align:middle}
+#inkdesk .toolbarend{display:flex;justify-content:flex-end;gap:9px;margin-top:16px}
+#inkdesk button:hover{cursor:pointer}
+#inkdesk progress{width:100%;accent-color:#007568}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#bccbd4;border-radius:6px}
+
+#inkdesk .onpaper.seam b{display:none}
+#inkdesk .onpaper b:nth-of-type(1){cursor:nwse-resize}
+#inkdesk .onpaper b:nth-of-type(2),#inkdesk .onpaper b:nth-of-type(3){cursor:nesw-resize}
+#marks{contain:layout paint}
+#inkdesk #msg{flex:1;min-width:0}
+#inkdesk #inkStatus{margin-top:8px;padding:5px 7px;border-radius:6px;background:var(--active);color:var(--jade);font-size:12px}
+#inkdesk #inkStatus.inkWarn,#inkdesk .inkWarn{color:#954900;background:#fff2dc}
+#inkdesk dialog:has(.inkdesk){width:min(1180px,96vw);max-height:96vh;padding:20px 22px 16px}
+#inkdesk .inkdesk .row{gap:7px}
+#inkdesk .inkdesk .inkTools{margin:14px 0 16px;padding:10px;background:#f5f8fa;border-radius:9px;flex-wrap:wrap}
+#inkdesk #strength{width:clamp(88px,10vw,154px);margin:0}
+#inkdesk #level{width:55px;padding:5px 4px;font-weight:600;text-align:center}
+#inkdesk #level:disabled{background:#edf1f4}
+#inkdesk input[type=range]{
+ appearance:none;background:transparent;contain:layout paint;touch-action:none;
+ height:24px;cursor:pointer;outline:none;border:0;padding:0 2px
+}
+#inkdesk input[type=range]:focus-visible{outline:2px solid #008777;outline-offset:2px;border-radius:6px}
+#inkdesk input[type=range]::-webkit-slider-runnable-track{
+ height:5px;border-radius:5px;background:#b9d4d0
+}
+#inkdesk input[type=range]::-webkit-slider-thumb{
+ appearance:none;margin-top:-5px;width:15px;height:15px;border-radius:50%;background:#006f64
+}
+#inkdesk input[type=range]:disabled{cursor:default}
+#inkdesk input[type=range]:disabled::-webkit-slider-runnable-track{background:#dfe5ea}
+#inkdesk input[type=range]:disabled::-webkit-slider-thumb{background:#acb8c2}
+#inkdesk .inkdesk select,#inkdesk .inkdesk button:not(.go){padding:6px 9px}
+#inkdesk .inkGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#inkdesk .inkGrid h3{display:flex;align-items:center;gap:8px;height:25px;margin:0 0 8px;font-size:14px}
+#inkdesk .inkGrid #usePage{font-size:12px;min-height:23px;padding:2px 7px;color:var(--jade);background:var(--active);border:0}
+#compareLabel{font-size:12px;font-weight:400;margin-left:auto}
+#inkdesk .trialPaper.realPdf{width:100%;height:100%;background:#e4eaf0}
+#inkdesk .realPdf :not(canvas){display:none}
+#inkdesk .realPdf #trial{width:100%;height:100%;max-height:100%;object-fit:contain}
+#inkdesk .inkGrid small{font-weight:400}
+#inkdesk .inkPane{height:clamp(194px,38vh,380px);display:flex;overflow:auto;position:relative;border-radius:8px;border:1px solid var(--hair);user-select:none}
+#inkdesk .inputPane{background:#edf1f4}
+#srcWrap{margin:auto;position:relative;flex:none}
+#inkdesk #box{position:absolute;border:2px solid #008d7b;box-shadow:0 0 0 1px #fff inset;pointer-events:none}
+#inkdesk .inkPane canvas{display:block;flex:none;max-width:none;max-height:none;margin:auto}
+#inkdesk #source{width:100%;height:100%}
+#inkdesk #inspect[data-bg=white]{background:white}
+#inkdesk #inspect[data-bg=black]{background:#14191f}
+#inkdesk #inspect[data-bg=blue]{background:#2264b4}
+#inkdesk .trial{background:#fdfcfa;overflow:hidden}
+.trialPaper{margin:auto;width:92%;position:relative;color:#333c49;font:clamp(12px,1.04vw,15px)/1.8 SimSun,serif;text-align:center}
+.trialPaper strong{font-size:1.3em;letter-spacing:.15em}
+.trialPaper p{margin:clamp(7px,1.8vh,18px) auto}
+#inkdesk #trial{position:absolute;inset:0;width:73%;height:auto;max-height:106%;object-fit:contain;cursor:default;pointer-events:none}
+#inkdesk #brush{width:65px;padding:5px}
+#inkdesk .inkdesk .inkBar{margin:14px 0}
+#inkdesk .inkdesk .inkEnd{border-top:1px solid var(--hair);padding-top:14px;margin-bottom:0}
+#inkdesk .inkEnd .sub{margin-top:4px}
+#inkdesk #apply{padding:9px 22px}

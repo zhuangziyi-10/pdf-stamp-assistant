@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+/build/
+/dist/
+*.spec
+node_modules/
+.env*
+*.pfx
+*.p12
+*.pem
+*.key
+*.pdf
+*.zip
+*.lnk
+/交付/
+/测试记录/
