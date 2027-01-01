@@ -1,0 +1,138 @@
+/* Local Fluent-inspired desktop theme. No network assets or runtime library. */
+#inkdesk{
+ --ink:#202938;--quiet:#526176;--panel:#fff;--hair:#dce2eb;--tray:#f5f7fa;
+ --bed:#e9edf3;--jade:#2459c5;--active:#eaf0ff;--action:#2459c5;--warn:#925009;
+ font:14px/1.5 "Microsoft YaHei UI","Segoe UI",sans-serif;color-scheme:light;
+}
+#inkdesk button,#inkdesk select{border-radius:6px;min-height:34px;padding:7px 12px;font-weight:500}
+#inkdesk button{transition:background-color .14s,border-color .14s,color .14s}
+#inkdesk button:hover:not(:disabled){border-color:#a9bbd5;background:#edf2fa}
+#inkdesk button:active:not(:disabled){background:#dfe8f7}
+#inkdesk button.go{background:var(--action);color:#fff;border-color:var(--action);font-weight:600}
+#inkdesk button.go:hover:not(:disabled){background:#1949ad;border-color:#1949ad}
+#inkdesk button:disabled{opacity:1;color:#8b95a4;border-color:#e6eaf0;background:#f6f7f9;cursor:default}
+#inkdesk button.bare{background:transparent;border-color:transparent}
+#inkdesk :is(button,input,select,textarea):focus-visible{outline:2px solid #2459c5;outline-offset:3px}
+#inkdesk .num:focus-within{outline:2px solid #2459c5;outline-offset:2px}
+#inkdesk input[type=checkbox]{width:15px;height:15px;flex:none;accent-color:var(--action)}
+#inkdesk input:not([type=checkbox],[type=range],[type=color]),#inkdesk select{background-color:#fff;border-color:#c8d1df}
+#inkdesk .tiny{font-size:12px;min-height:29px;padding:5px 8px}
+#inkdesk .sub,#inkdesk dialog small{color:var(--quiet);line-height:1.7}
+#inkdesk .uiIcon{width:19px;height:19px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#inkdesk .officeNav{background:#fff;color:var(--ink);border-bottom:1px solid var(--hair);padding:10px 20px;gap:5px;min-height:66px}
+#inkdesk .officeNav strong{font-size:17px;letter-spacing:.2px;margin-right:28px;white-space:nowrap;gap:10px}
+#inkdesk .appMonogram{width:34px;height:34px;border-radius:9px;background:#2459c5;color:white;display:grid;place-items:center}
+#inkdesk .officeNav button{color:#536176;padding:10px 16px;border:1px solid transparent;min-height:42px;gap:8px;background:transparent}
+#inkdesk .officeNav button:hover:not(:disabled){background:#f0f3f8;border-color:transparent;color:#202938}
+#inkdesk .officeNav button[aria-current=page]{background:#eaf0ff;color:#1949ad;box-shadow:none;border-color:#d6e2ff;font-weight:700}
+#inkdesk .officeNav small{color:#68768b;font-size:11px;white-space:nowrap;background:#f3f5f8;padding:4px 8px;border:1px solid #e4e8ef;border-radius:5px}
+#inkdesk .top{padding:14px 20px;gap:12px;min-height:72px;background:#fafbfd}
+#inkdesk .top .brand{font-size:17px;letter-spacing:0}
+#inkdesk .top .tools{gap:7px}
+#inkdesk .top .brand:before{content:"工作区";font-size:11px;color:#65758b;border-right:1px solid #ccd5e3;padding-right:12px;margin-right:3px;font-weight:400}
+#inkdesk .layout{grid-template-columns:140px minmax(0,1fr) 300px}
+#inkdesk .rail{background:#f6f8fb;padding:14px 10px}
+#inkdesk .railTabs{top:-14px;background:#e9edf4;box-shadow:0 0 0 7px #f6f8fb;border-radius:7px}
+#inkdesk .choice{background:#edf0f5;border-radius:7px;padding:3px}
+#inkdesk .choice button{min-height:30px;border-radius:5px}
+#inkdesk .choice button[aria-pressed=true]{color:#1949ad;box-shadow:0 1px 3px #21355516}
+#inkdesk .thumb{width:108px;padding:9px 10px;border-radius:7px}
+#inkdesk .thumb[aria-pressed=true]{border-color:#cbdaff;background:#eaf0ff;color:#1949ad}
+#inkdesk .thumb[aria-pressed=true] .mini{outline:2px solid #3972dc;outline-offset:1px}
+#inkdesk .bar{padding:9px 14px;min-height:53px}
+#inkdesk .alignBar{background:#f8fafd;padding:5px 14px;color:#526176}
+#desk{background:#e9edf3;padding:24px}
+#inkdesk .paper{box-shadow:0 2px 6px #23334b1a,0 12px 32px #23334b10}
+#inkdesk .attr{padding:2px 16px;background:#fff}
+#inkdesk .attr .group{padding:14px 0}
+#inkdesk .head{font-size:13px;font-weight:700;letter-spacing:.2px;margin-bottom:12px}
+#inkdesk .attr .head{color:#344156}
+#inkdesk .asset{padding:3px 0 7px}
+#inkdesk .asset .check{width:54px;height:54px}
+#inkdesk .num{background:#f7f9fc;border-color:#d6dfeb;padding:7px 9px}
+#inkdesk .num input{background:transparent!important}
+#inkdesk .field{color:#526176}
+#inkdesk .attr .adjust{margin-top:12px}
+#inkdesk #stampActions{flex-wrap:wrap}
+#inkdesk #stampActions button{flex:1 1 40%;min-height:28px}
+#inkdesk input[type=range]{accent-color:#2459c5}
+#inkdesk input[type=range]::-webkit-slider-runnable-track{background:#c5d5f1}
+#inkdesk input[type=range]::-webkit-slider-thumb{background:#2459c5}
+#inkdesk input[type=range]:focus-visible{outline-color:#2459c5}
+#inkdesk input[type=range]:disabled::-webkit-slider-runnable-track{background:#dfe5ea}
+#inkdesk input[type=range]:disabled::-webkit-slider-thumb{background:#acb8c2}
+#inkdesk .paper .onpaper.active{outline-color:#2459c5}
+#inkdesk .paper .onpaper b{border-color:#2459c5}
+#inkdesk .paper .onpaper b:last-child{background:#2459c5}
+#inkdesk .foot{background:#f8fafd;border-color:#dce2eb}
+#inkdesk #statusBar{min-height:34px;font-size:11px;padding:6px 16px}
+#inkdesk #statusBar .good{color:#445e7c}
+#inkdesk #welcome{color:#526176;max-width:480px}
+#inkdesk #welcome>.welcomeIcon{display:grid;place-items:center;width:72px;height:80px;border:1px solid #cedaf0;border-radius:14px;background:#f8fbff;color:#2459c5;margin:0 auto 24px}
+#inkdesk #welcome .welcomeIcon svg{width:36px;height:36px}
+#inkdesk #welcome h2{font-size:24px;letter-spacing:.2px;color:#24334b;font-weight:650;margin:0 0 12px}
+#inkdesk #welcome p{line-height:1.9;margin:10px 0 24px;font-size:13px}
+#inkdesk #welcome .sub{font-size:12px;color:#65758b;margin-top:18px}
+#inkdesk #welcome button{min-height:42px;padding:10px 24px;margin:0}
+#inkdesk dialog{border:1px solid #dce2eb;border-radius:12px;box-shadow:0 18px 70px #172d4b30}
+#inkdesk dialog::backdrop{background:#192d4c66}
+#inkdesk dialog h2{font-size:20px;font-weight:650}
+#inkdesk.toolActive #modal[open]{background:#f3f5f9;padding:28px max(28px,calc((100% - 1180px)/2));border:0}
+#inkdesk.toolActive .pageHead{margin-bottom:22px;align-items:center;gap:12px}
+#inkdesk .pageHeading{display:flex;flex-direction:column;gap:5px;min-width:0}
+#inkdesk .pageHead h2{font-size:24px;line-height:1.4;letter-spacing:.3px}
+#inkdesk .pageHead .pageHint{font-size:12px;color:#5a6b81;margin:0;font-weight:400}
+#inkdesk.toolActive .suite{padding:24px;background:#fff;border:1px solid #dce2eb;border-radius:10px;box-shadow:0 2px 4px #20345204;font-size:14px}
+#inkdesk .suite .segment{gap:28px;margin:-4px 0 22px}
+#inkdesk .suite .segment button{color:#536176;font-size:14px;padding:12px 2px;min-height:44px}
+#inkdesk .suite .segment button[aria-pressed=true]{color:#1949ad;border-color:#2459c5}
+#inkdesk .suite .emptyPane{min-height:clamp(260px,44vh,450px);border:0;border-radius:7px;background:#f8fafd;align-items:flex-start;text-align:left;padding:44px 52px;position:relative;overflow:hidden}
+#inkdesk .suite .emptyPane:before{content:"开始处理";font-size:11px;font-weight:700;letter-spacing:2px;color:#65758b;margin-bottom:18px}
+#inkdesk .suite .emptyPane b{font-size:23px;font-weight:650;color:#24334b;line-height:1.55;max-width:80%;z-index:1}
+#inkdesk .suite .emptyPane p{font-size:13px;line-height:1.9;margin:12px 0 26px;color:#526176;max-width:75%;z-index:1}
+#inkdesk .suite .emptyPane button{min-height:42px;padding:10px 22px}
+#inkdesk .suite .emptyPane .row{flex-wrap:wrap;z-index:1}
+#inkdesk .emptyIllustration{position:absolute;right:42px;bottom:44px;width:116px;height:140px;display:grid;place-items:center;color:#9ab1d8;border:1px solid #d9e3f3;border-radius:12px;background:#fff;transform:rotate(6deg);pointer-events:none}
+#inkdesk .emptyIllustration svg{width:54px;height:54px;stroke-width:1.2}
+#inkdesk .suite .sheetOptions{background:#f4f7fc;padding:16px;border:1px solid #e4eaf3;border-radius:7px;gap:16px}
+#inkdesk .suite .sheetFoot{padding-top:18px;margin-top:20px;gap:14px;flex-wrap:wrap}
+#inkdesk .suite th{background:#f1f4f9;color:#46566d;font-size:12px;font-weight:650;padding:12px 10px}
+#inkdesk .suite td{padding:13px 10px}
+#inkdesk .suite tbody tr:hover{background:#f8fafd}
+#inkdesk .suite .bookScroll{border:1px solid #e1e7f0;border-radius:7px}
+#inkdesk .suite .notice{color:#925009;background:#fff8ec;border-radius:5px;padding:8px 10px}
+#inkdesk .suite .notice:empty{display:none}
+#inkdesk .error:not(:empty){background:#fff3ee;color:#993b20;border-left:3px solid #c95835;padding:10px 14px;margin-bottom:14px}
+#inkdesk .suite .pdfCanvas{border-radius:6px;background:#e9edf3}
+#inkdesk .suite progress{height:8px;border-radius:4px;accent-color:#2459c5;margin:18px 0}
+#inkdesk #toast{background:#233858;box-shadow:0 4px 16px #16274226}
+::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-thumb{background:#b9c5d6;border:2px solid #f3f5f9;border-radius:8px}
+@media(max-width:1100px){
+ #inkdesk .officeNav{padding:8px 14px;gap:3px;min-height:60px}
+ #inkdesk .officeNav strong{margin-right:12px;font-size:15px}
+ #inkdesk .officeNav button{padding:9px 11px;font-size:13px;gap:6px}
+ #inkdesk .officeNav small{font-size:10px;padding:3px 5px}
+ #inkdesk .top{padding:10px 14px;flex-wrap:wrap;min-height:0;gap:10px}
+ #inkdesk .top .brand{font-size:15px}
+ #inkdesk .top .brand:before{display:none}
+ #inkdesk .top .tools{gap:5px}
+ #inkdesk .top button{font-size:12px;padding:7px 9px}
+ #inkdesk .layout{grid-template-columns:112px minmax(0,1fr) 272px}
+ #inkdesk .rail{padding:12px 7px}
+ #inkdesk .thumb{width:90px;padding:8px 4px}
+ #inkdesk .mini{width:70px}
+ #inkdesk .railTabs{top:-12px}
+ #inkdesk .attr{padding:0 12px}
+ #inkdesk .attr .group{padding:12px 0}
+ #inkdesk .attr .adjust{margin-top:9px}
+ #inkdesk .bar{padding:7px 10px}
+ #inkdesk #files{max-width:185px}
+ #inkdesk.toolActive #modal[open]{padding:22px}
+ #inkdesk.toolActive .suite{padding:20px}
+ #inkdesk .suite .emptyPane{padding:32px;min-height:260px}
+ #inkdesk .emptyIllustration{right:28px;bottom:32px;width:90px;height:110px}
+ #inkdesk .suite .emptyPane b{font-size:21px}
+ #inkdesk .suite .emptyPane p{max-width:75%}
+ #inkdesk .pdfStage{grid-template-columns:290px minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){#inkdesk *,#inkdesk *:before,#inkdesk *:after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

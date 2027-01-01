@@ -121,6 +121,10 @@ on('batch',()=>preview(true));on('export',()=>preview(false))
 async function testFlow(paths){
  try{
  await dropInputs(paths);$('apply').click();m().scope='all';sync()
+ if(typeof officeJob==='function'){
+  const result=await officeJob('officeConvert',{file:paths[0],fmt:'txt'})
+  if(!result.paths?.length)throw Error('转换进程未写出文本')
+ }
  await preview(false)
  if(queue[0].error)throw Error(queue[0].error)
  await run();window.testResult=queue[0].result||queue[0].reason;modal.close()

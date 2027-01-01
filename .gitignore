@@ -15,3 +15,14 @@ node_modules/
 *.lnk
 /交付/
 /测试记录/
+/.memory-work/
+/.visual-work/
+/.publish-work/
+/内存复核/
+/美化复核/
+/PDF盖章助手V1.2/
+*.local.md
+/STATUS.md
+/MEMORY.md
+docs/UI美化记录.md
+docs/内存优化记录.md

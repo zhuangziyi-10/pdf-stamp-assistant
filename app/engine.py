@@ -16,9 +16,21 @@ from pyhanko.pdf_utils.layout import SimpleBoxLayoutRule, AxisAlignment, InnerSc
 from pyhanko.stamp import StaticStampStyle
 from pyhanko.sign.validation import validate_pdf_signature
 from pyhanko_certvalidator import ValidationContext
+from functools import wraps
 pdf.no_recommend_layout()
 logging.getLogger('pyhanko').setLevel(logging.CRITICAL)
 MM=72/25.4
+
+def _release_pdf_cache(fn):
+    @wraps(fn)
+    def run(*args,**kwargs):
+        try:return fn(*args,**kwargs)
+        finally:
+            # These operations open disposable Documents; their decoded images
+            # cannot be reused by the next newly opened Document. Drop the real
+            # MuPDF cache, not the process working set, once all contexts close.
+            pdf.TOOLS.store_shrink(100)
+    return run
 def check(ok,msg):
     if not ok: raise ValueError(msg)
 def digest(data):return hashlib.sha256(data).hexdigest()
@@ -93,6 +105,7 @@ def opened(raw):
     check(doc.is_pdf and len(doc)>0,'无有效 PDF 页面')
     check(not doc.is_encrypted and doc.xref_get_key(-1,'Encrypt')[0]=='null','加密文件，请先使用有权解密的副本')
     return doc
+@_release_pdf_cache
 def inspectfile(path):
     p=Path(path);raw=p.read_bytes()
     with opened(raw) as doc:
@@ -102,6 +115,7 @@ def inspectfile(path):
         if not count:
             check(doc.permissions & pdf.PDF_PERM_MODIFY,'文件禁止修改')
         return dict(path=str(p),name=p.name,hash=digest(raw),pages=sizes,signed=count)
+@_release_pdf_cache
 def rendered(path,page,width):
     with opened(Path(path).read_bytes()) as doc:
         pg=doc[page];s=min(width/pg.rect.width,4000/max(pg.rect))
@@ -132,6 +146,7 @@ def place_image(pg,im,rect):
     finally:
         pg.set_rotation(rot)
 
+@_release_pdf_cache
 def proof(job):
     """Render a disposable copy with the same bitmap, rotation and crop as export."""
     raw=Path(job['path']).read_bytes()
@@ -163,6 +178,7 @@ def proof(job):
             pix=pg.get_pixmap(**settings)
         return dict(src=url(pix.tobytes('png')),constrained=constrained)
 
+@_release_pdf_cache
 def export(job,signer=None):
     p=Path(job['path']);raw=p.read_bytes()
     check(digest(raw)==job['hash'],'原件已变化，请重新导入并预览')

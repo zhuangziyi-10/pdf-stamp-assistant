@@ -1,0 +1,50 @@
+#inkdesk dialog:has(.suite){width:min(1120px,96vw);max-height:95vh}
+#inkdesk .suite{font-size:13px}
+#inkdesk .suite .segment{display:flex;border-bottom:1px solid var(--hair);gap:20px;margin-bottom:16px}
+#inkdesk .suite .segment button{border:0;border-bottom:3px solid transparent;border-radius:0;padding:10px 1px}
+#inkdesk .suite .segment button[aria-pressed=true]{color:#006d62;border-color:currentColor;font-weight:700}
+#inkdesk .suite .sheetOptions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:12px;background:#f3f7f7;border-radius:8px;margin:14px 0}
+#inkdesk .suite .sheetOptions input[type=text]{width:96px}
+#inkdesk .suite label{display:inline-flex;align-items:center;gap:6px}
+#inkdesk .suite .bookScroll{overflow:auto;max-height:48vh;margin:10px 0}
+#inkdesk .suite :is(td,th){padding:9px 6px;vertical-align:middle;overflow-wrap:anywhere}
+#inkdesk .suite th{position:sticky;top:0;background:#f3f7f7;z-index:1}
+#inkdesk .suite input[type=number]{width:72px}
+#inkdesk .suite select{max-width:146px}
+#inkdesk .suite .miniPhoto{display:block;width:70px;height:56px;object-fit:contain}
+#inkdesk .suite .sheetFile{max-width:200px}
+#inkdesk .suite .sheetFile small{display:block}
+#inkdesk .suite .reviewName{width:100%;min-width:120px}
+#inkdesk .suite .ruleField{display:flex;align-items:center;gap:4px;margin:4px 0}
+#inkdesk .suite .notice{color:#924708;max-height:75px;overflow:auto;overflow-wrap:anywhere}
+#inkdesk .suite .emptyPane{text-align:center;padding:42px 10px;background:#f5f9f9;border:1px dashed #a9c6c3;border-radius:10px}
+#inkdesk .suite .emptyPane p{line-height:1.8;color:#526578}
+#inkdesk .suite .sheetFoot{border-top:1px solid var(--hair);padding-top:14px;margin:16px 0 0}
+#inkdesk .officeNav{display:flex;align-items:center;gap:7px;padding:6px 16px;background:#132e39;color:white;min-height:47px}
+#inkdesk .officeNav strong{display:flex;align-items:center;gap:9px;font-size:16px;margin-right:22px}
+#inkdesk .officeNav small{margin-left:auto;color:#b8d6d5}
+#inkdesk .officeNav :is(b,button){background:none;color:#e3efef;border:0;padding:7px 14px;border-radius:6px}
+#inkdesk .officeNav b,#inkdesk .officeNav button:hover:not(:disabled){background:#27505a;color:white}
+#inkdesk .officeNav button[aria-current=page]{background:#27505a;color:white;font-weight:700;box-shadow:inset 0 -3px #65ddbd}
+#inkdesk .officeNav{flex:none}
+#inkdesk.toolActive>:is(.top,.layout,.foot,#contextMenu){display:none}
+#inkdesk.toolActive #modal[open]{display:block;position:static;flex:1;min-height:0;width:100%;max-width:none;max-height:none;border-radius:0;margin:0;overflow:auto;background:#f4f7f9;box-shadow:none;padding:24px max(24px,calc((100% - 1280px)/2))}
+#inkdesk.toolActive .pageHead{margin-bottom:18px}
+#inkdesk.toolActive .pageHead h2{font-size:22px}
+#inkdesk.toolActive .suite{background:white;border:1px solid var(--hair);border-radius:12px;padding:22px}
+#inkdesk.toolActive .emptyPane{min-height:clamp(250px,48vh,520px);display:flex;align-items:center;justify-content:center;flex-direction:column;background:#f8fbfb}
+#inkdesk.toolActive .emptyPane b{font-size:18px}
+#inkdesk.toolActive .emptyPane p{font-size:14px;margin:12px 0 22px}
+#inkdesk.toolActive .emptyPane button{padding:10px 22px}
+#inkdesk .pdfStage{display:grid;grid-template-columns:320px 1fr;gap:18px}
+#inkdesk .pdfCanvas{background:#e7ecf0;display:grid;place-items:center;min-height:325px;overflow:auto}
+#inkdesk .pdfCanvas img{max-height:57vh;max-width:100%;box-shadow:0 2px 8px #1a274226}
+#inkdesk .pdfFields{overflow:auto;max-height:62vh}
+#inkdesk .pdfFields label{display:flex;gap:10px;margin:8px 0;justify-content:space-between}
+#inkdesk .pdfFields input:not([type=checkbox]),#inkdesk .pdfFields select{width:175px}
+#inkdesk .pdfFields input[type=color]{height:38px}
+#inkdesk .suite .previewGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;max-height:58vh;overflow:auto}
+#inkdesk .suite .previewGrid label{flex-direction:column;justify-content:center;background:#f4f7f9;padding:10px}
+#inkdesk .suite .previewGrid img{max-height:125px;max-width:100%}
+#inkdesk .suite progress{width:100%;accent-color:#006e65}
+#inkdesk .suite .converterFile{word-break:break-word;max-width:385px}

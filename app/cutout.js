@@ -96,7 +96,7 @@ async function cutout(info,replace=false){
  await img.decode()
  if(replace){saved.src=info.src;await saved.decode()}
  if(modal.open||replace&&m()!==old)return
- view('印章抠图与试盖　<small>V1.2</small>',
+ view('印章抠图与试盖　<small>V2.0</small>',
  '<section class="inkdesk">'+
  '<div class="spread inkTools"><div class=row><select id=method aria-label="处理方式">'+
  (replace?'<option value=applied>上次应用效果</option>':'')+

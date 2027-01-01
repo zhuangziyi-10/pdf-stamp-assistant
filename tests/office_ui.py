@@ -1,0 +1,83 @@
+"""Run only with synthetic files, using an isolated settings directory."""
+from pathlib import Path
+import sys
+from sheet_roundtrip import fixtures,inspect
+exec(Path('tests/release.py').read_text(encoding='utf8').split('paths=[]')[0])
+fixtures(out)
+until('window.ready===true')
+js('sheetTools('+json.dumps([str(out/'wps.xlsx')])+')')
+until("!!$('previewSheets')")
+click('previewSheets')
+until("!!$('saveSheets')")
+assert js("all('.take').length")==2
+assert not (out/'已提取图片').exists()
+QTest.qWait(800);grab('测试记录/sheet-preview.png')
+click('saveSheets');until("!!$('another')")
+assert len(list((out/'已提取图片').rglob('*.jpg')))==2
+click('close')
+js('sheetTools('+json.dumps([str(out/'source.xlsx')])+')')
+until("!!$('previewSheets')")
+click('insertMode')
+js("window.original=api;api={call:(a,fn)=>JSON.parse(a)[0]==='folder'?fn(JSON.stringify({v:"+json.dumps(str(out))+"})):original.call(a,fn)}")
+click('sourceFolder');click('allRows')
+js("document.querySelector('.start').value=4;document.querySelector('.start').dispatchEvent(new Event('change'))")
+click('previewSheets')
+until("!!$('saveSheets')")
+assert js("all('.take').length")==3
+click('saveSheets');until("!!$('another')")
+inspect(next((out/'已插图').glob('*.xlsx')))
+print('PASS real UI, visible row extraction, all row insertion, file verification')
+click('close')
+js("api=original;converter("+json.dumps([str(out/'00102.jpg'),str(out/'missing.png')])+")")
+click('startConvert')
+until("!!$('toStamp')&&!!$('retryFiles')")
+click('toStamp')
+until("!!doc&&!loading")
+assert js("docs.length===1&&marks.length===0")
+print('PASS mixed batch, error skip and transition to stamp',flush=True)
+with pdf.open() as d:
+    for i in range(3):d.new_page().insert_text((50,100),'Demo page '+str(i+1))
+    d.save(out/'demo.pdf')
+js("pdfPanel("+json.dumps([str(out/'demo.pdf')])+")")
+until("!$('savePdfTool').disabled")
+click('rightPage')
+until("!$('savePdfTool').disabled")
+click('cw')
+until("!$('savePdfTool').disabled")
+click('savePdfTool')
+until("!!$('toStamp')")
+with pdf.open(next((out/'已转换').glob('demo*.pdf'))) as d:
+    assert d[1].rotation==90 and 'Demo page 1' in d[1].get_text()
+print('PASS PDF page reorder, preview and export',flush=True)
+click('close')
+js("converter("+json.dumps([str(out/'demo.pdf')])+")")
+click('startConvert')
+until("!!$('againOffice')")
+assert not js("!!$('retryFiles')"),js('modal.innerText')
+print('PASS PDF to DOCX through UI',flush=True)
+click('close')
+js("window.myPdf="+json.dumps(str(out/'demo.pdf'))+";api={call:(a,fn)=>JSON.parse(a)[0]==='choose'?fn(JSON.stringify({v:[myPdf]})):original.call(a,fn)}")
+click('pdfTools')
+js("document.querySelector('[data-mode=decorate]').click()")
+click('selectPDF')
+until("!!$('savePdfTool')&&!$('savePdfTool').disabled")
+js("""for (const [name,value] of Object.entries({text:'样例水印',total:true,cover:true,tile:true,number:true,begin:3})){
+ let el=document.querySelector('[data-option='+name+']');
+ if(el.type==='checkbox')el.checked=value;else el.value=value;
+ el.dispatchEvent(new Event('input'))
+}""")
+assert js("$('savePdfTool').disabled")
+click('storeMark')
+js("$('markName').value='DEMO'")
+click('commitMark');until("!busy&&!!$('myMarks')&&$('myMarks').options.length===2")
+js("$('myMarks').value='DEMO';$('myMarks').dispatchEvent(new Event('change'))")
+until("!busy&&!$('savePdfTool').disabled")
+click('nextSheet');until("!busy&&!$('savePdfTool').disabled")
+click('savePdfTool');until("!!$('toStamp')")
+with pdf.open(next((out/'已转换').glob('demo_水印*.pdf'))) as d:
+    assert not d[0].get_image_info() and len(d[1].get_image_info())>1
+    assert '3' in d[1].get_text() and '4' in d[2].get_text()
+print('PASS saved watermark preset, multiple pages, tile, skip cover, page numbers')
+win.allowed=True
+win.close()
+app.quit()

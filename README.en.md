@@ -1,35 +1,27 @@
-![SealDesk for Windows](docs/banner.png)
+# Office Assistant V2.0 · PDF Stamp Assistant
 
-# SealDesk · PDF Stamp Assistant
+[简体中文](README.md) · Windows x64 · [AGPL-3.0](LICENSE)
 
-[简体中文](README.md) · Windows x64 · v1.2 · [AGPL-3.0](LICENSE)
+> V2.0 beta public source release. V1.2 history is preserved. No standalone Windows binary is distributed in this release; all feature source remains. See [publication scope](PUBLICATION.md) and [third-party notices](THIRD_PARTY.md).
 
-Place a stamp on a PDF, check it against the original text, and export multiple files locally. The desktop interface is in Simplified Chinese.
+Five desktop workspaces: PDF stamping and certificate signatures; supported document/image/OFD/CSV conversions; XLSX image extraction/insertion by identifier; PDF page, image, watermark and numbering tools; local OCR. No PPT conversion or promise of arbitrary format pairs. Some office conversions require locally installed WPS or optional Microsoft Office; external applications may connect to the Internet and can be disabled in permissions.
 
-![Background removal, positioning and batch preview with sample data and a mock backend](docs/demo.gif)
+![Actual V2.0 Qt desktop screenshot with no business documents](docs/v2-conversion.png)
 
-## Try it
+## Run
 
-Extract the full Windows package and run `SealDesk.exe`, or use the source instructions below.
+Download the source archive and follow the Python 3.12 instructions below. No standalone EXE/installer is provided: exact Qt/Chromium corresponding-source and bundled-resource obligations have not been cleared for the internal binary. The private verification bundle is not a public download. No feature code has been removed.
 
-1. Open a PDF (**打开 PDF**) and import a stamp (**导入印章**). Preview the result over the original page.
-2. Drag the stamp into place, set its width in millimetres and choose the target pages. For mixed page sizes, anchor it to the right and bottom edges.
-3. Export the current PDF (**导出 PDF**) or open batch preview (**批量预览**) to inspect each file before export.
+Image stamping adds visible artwork; it is not a cryptographic signature. Certificate signing requires an authorized private-key P12/PFX certificate. A self-signed demo certificate does not prove organizational authorization or recipient trust.
 
-Image stamps add a visible mark. For a verifiable digital signature, use **数字签章** with an authorized P12/PFX certificate. Self-signed test certificates do not establish organizational authority.
+Review OCR, numbers, dates, amounts, fonts and layout against originals. Local activity logs can contain unencrypted file/stamp names and can be disabled or cleared. See the [Chinese user guide](使用说明.md).
 
-**Privacy.** The local activity log is enabled by default. It stores up to 500 unencrypted records, which may include document and stamp names. Disable logging and clear existing entries separately under **操作记录**.
+## Measured limits
 
-## Run from source
+Two runs on one Windows computer with synthetic PDFs, measuring process-tree Private Bytes: post-browsing stable usage decreased 33.3%, sampled batch peak decreased 25.6%, and idle usage was essentially unchanged. These are not universal savings or external Office-process measurements. Simulated DPI checks are not tests on multiple physical displays. The old mock-backend GIF is not current measured evidence.
 
-Use Python 3.12 on Windows x64. Run these commands in PowerShell from the repository root.
+## Source and licenses
 
-```powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe app\main.py
-```
+Windows x64 / Python 3.12: create a virtual environment, install `requirements.txt`, then run `python app/main.py`. Initial dependency installation needs Internet access. See the [build notes](源码说明.md).
 
-Run `.\build.ps1` to build the desktop application. See the [Chinese build notes](源码说明.md). Use fictional documents in issue reports and never attach private keys.
-
-New application code is licensed under [AGPL-3.0](LICENSE). The original [SignPDF](https://github.com/philippebaque/SignPDF) code by philippebaque retains its [MIT license](SignPDF/LICENSE). See [third-party notices](PDF盖章助手V1.2/第三方许可/).
+Project code is provided under [AGPL-3.0](LICENSE), with MIT-licensed [SignPDF](https://github.com/philippebaque/SignPDF) ancestry. Third-party components retain their own licenses; see the fixed-version inventory and original notices in [THIRD_PARTY.md](THIRD_PARTY.md). Distribution requires corresponding license notices and available corresponding source. No warranty.

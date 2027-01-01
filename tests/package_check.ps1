@@ -1,8 +1,8 @@
 ﻿param([Parameter(Mandatory=$true)][string]$Root)
 $ErrorActionPreference = "Stop"
 $Dir = (Resolve-Path -LiteralPath $Root).Path
-$Bundle = Join-Path $Dir 'PDF盖章助手V1.2'
-$Exe = Join-Path $Bundle 'PDF 盖章助手 V1.2.exe'
+$Bundle = Join-Path $Dir '全能办公助手V2.0'
+$Exe = Join-Path $Bundle '全能办公助手 V2.0.exe'
 $RunDir = Join-Path $Dir ('validation-' + [Guid]::NewGuid().ToString('N').Substring(0,8))
 New-Item -ItemType Directory -Path $RunDir | Out-Null
 function Invoke-SealDeskValidation([string[]]$Flags) {
@@ -26,7 +26,7 @@ try {
         Invoke-SealDeskValidation -Flags $flags
         $values = Get-Content -LiteralPath $smoke -Raw -Encoding utf8 | ConvertFrom-Json | ConvertFrom-Json
         Write-Output "$mode $($values[1]) $($values[2])"
-        if (!$values[1] -or !(Test-Path -LiteralPath $values[2] -PathType Leaf)) { throw "导出异常 $values" }
+        if (!$values[1] -or !$values[0].Contains('V2.0') -or !(Test-Path -LiteralPath $values[2] -PathType Leaf)) { throw "导出异常 $values" }
         Move-Item -LiteralPath $smoke -Destination (Join-Path $RunDir "$mode.json")
         Move-Item -LiteralPath (Join-Path $RunDir 'app-preview.png') -Destination (Join-Path $RunDir "$mode.png")
     }

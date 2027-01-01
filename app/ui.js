@@ -11,6 +11,14 @@ window.onunhandledrejection=e=>note(e.reason.message)
 window.onerror=(m,s,l)=>{msg(m+' '+l);window.testResult=m+' '+l}
 function on(id,fn){$(id).onclick=fn}
 function view(title,body){
+ if(body.startsWith('<div class=suite>')&&currentTool!=='stampTools'){
+  const help={convertTools:'选择来源文件，确认输出格式，另存为新副本。',excelTools:'按编号提取或回填图片，先预览匹配结果。',pdfTools:'管理页面、提取图片，或添加水印与页码。',scanTools:'在本机识别文字与表格，导出后核对关键字段。'}
+  modal.innerHTML='<div class="spread pageHead"><div class=pageHeading><h2>'+title+'</h2><p class=pageHint>'+help[currentTool]+'</p></div><button id="close">返回盖章</button></div><div class=error id=err></div>'+body
+  if(!modal.open)modal.show()
+  modal.scrollTop=0
+  on('close',()=>switchTool('stampTools'))
+  return
+ }
  modal.innerHTML='<div class="spread"><h2>'+title+'</h2><button id="close">返回编辑</button></div><div class=error id=err></div>'+body
  if(!modal.open)modal.showModal()
  on('close',()=>{if(!busy)modal.close()})
@@ -215,9 +223,14 @@ function resize(){
  if(!doc)return
  const [w,h]=doc.pages[pg]
  let d=$('desk'),p=$('paper')
- p.style.width=Math.floor(Math.min((d.clientWidth-42),(d.clientHeight-42)*w/h)*zoom)+'px';p.style.aspectRatio=w+'/'+h
+ if(!d.clientWidth||!d.clientHeight)return
+ const css=getComputedStyle(d),horizontal=parseFloat(css.paddingLeft)+parseFloat(css.paddingRight),vertical=parseFloat(css.paddingTop)+parseFloat(css.paddingBottom)
+ const width=Math.max(1,Math.floor(Math.min(d.clientWidth-horizontal-2,(d.clientHeight-vertical-2)*w/h)*zoom))+'px'
+ if(p.style.width!==width)p.style.width=width
+ p.style.aspectRatio=w+'/'+h
 }
-new ResizeObserver(resize).observe($('desk'))
+let resizeFrame=0
+new ResizeObserver(()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(resize)}).observe($('desk'))
 async function page(i,choose=-1){
  if(!doc||!doc.pages[i])return
  pg=i;let v=++frame

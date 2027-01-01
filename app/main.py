@@ -1,3 +1,18 @@
+import sys
+def local_files_only(event,args):
+    # asyncio on Windows builds a local socket pair to wake its event loop.
+    if event=='socket.connect' and isinstance(args[1],tuple) and args[1][0] in ('127.0.0.1','::1'):
+        return
+    if event in ('socket.connect','socket.sendto','socket.gethostbyname','socket.gethostbyaddr','socket.getaddrinfo'):
+        raise PermissionError('本地模式已阻止网络访问')
+sys.addaudithook(local_files_only)
+if '--office-worker' in sys.argv:
+    import os
+    if sys.stdout is None:sys.stdout=open(os.devnull,'w',encoding='utf8')
+    if sys.stderr is None:sys.stderr=open(os.devnull,'w',encoding='utf8')
+    from office_convert import run_worker
+    run_worker()
+    sys.exit(0)
 from engine import *
 import sys,subprocess,sqlite3
 from contextlib import closing
@@ -113,6 +128,19 @@ class Bridge(QObject):
         except Exception as e:
             return json.dumps({'error':str(e)[:350] or '处理失败，请检查文件格式和权限'},ensure_ascii=False)
     def run(self,op,a):
+        if op=='pickBooks':return QFileDialog.getOpenFileNames(win,'选择工作簿','','Excel 工作簿 (*.xlsx)')[0]
+        if op=='pickOffice':return QFileDialog.getOpenFileNames(win,'选择文件','','文档和图片 (*.pdf *.doc *.docx *.xls *.xlsx *.csv *.ofd *.png *.jpg *.jpeg *.tiff *.tif *.bmp *.webp *.gif)')[0]
+        if op=='markFile':return QFileDialog.getOpenFileName(win,'选择水印图片','','图片 (*.png *.jpg *.jpeg *.bmp *.tiff *.tif *.webp)')[0]
+        if op=='officePolicy':
+            from officepolicy import policy,location
+            if a in ('allow','deny','ask'):
+                atomic(location(),a.encode('utf8'),True)
+            return policy()
+        if op in ('sheetInfo','sheetReset','sheetPreview','sheetExport','jobStatus','officeConvert'):
+            if not hasattr(self,'workspace'):
+                from workspace import Workspace
+                self.workspace=Workspace()
+            return self.workspace.dispatch(op,a)
         if op in ('record','logs','clearLog'):return history(op,a)
         if op=='proof':return proof(a)
         if op=='display':
@@ -183,16 +211,16 @@ class Bridge(QObject):
             if a['cert']:check(self.signer,'请重新选择证书')
             return export(a,self.signer if a['cert'] else None)
         if op=='csv':
-            f=QFileDialog.getSaveFileName(win,'导出处理清单','盖章结果.csv','CSV (*.csv)')[0]
+            f=QFileDialog.getSaveFileName(win,'导出处理清单','处理结果.csv','CSV (*.csv)')[0]
             if not f:return
             buf=io.StringIO(newline='')
             w=csv.writer(buf)
             for row in a:w.writerow([("'"+v if v.lstrip().startswith(('=','+','-','@')) else v) for v in row])
             return atomic(Path(f).with_suffix('.csv'),buf.getvalue().encode('utf-8-sig'))
 app=QApplication(sys.argv)
-app.setApplicationName('PDF 盖章助手')
+app.setApplicationName('全能办公助手')
 win=DeskWindow();win.resize(1320,900);win.setMinimumSize(970,660)
-win.setWindowTitle('PDF 盖章助手 V1.2  ·  SignPDF 本地版')
+win.setWindowTitle('全能办公助手 V2.0  ·  本地测试版')
 win.setWindowIcon(QIcon(str(base/'seal.ico')))
 win.setContextMenuPolicy(Qt.NoContextMenu)
 win.setAcceptDrops(True)
@@ -210,10 +238,16 @@ if '--smoke' in sys.argv:
         win.loadFinished.connect(starttest)
     def smoke():
         def done(v):
+            if '--fixtures' in sys.argv and smoke.tries<40:
+                if not v or json.loads(v)[2] is None:
+                    smoke.tries+=1
+                    QTimer.singleShot(800,smoke)
+                    return
             win.grab().save('app-preview.png')
             Path('smoke.json').write_text(json.dumps(v,ensure_ascii=False),encoding='utf8')
             app.quit()
         win.page().runJavaScript("JSON.stringify([document.body.innerText.slice(0,320),window.ready,window.testResult])",done)
+    smoke.tries=0
     QTimer.singleShot(9500,smoke)
 else:win.showMaximized()
 sys.exit(app.exec())

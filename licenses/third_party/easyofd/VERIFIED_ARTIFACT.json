@@ -1,0 +1,7 @@
+{
+  "version": "20260427",
+  "wheel": "https://files.pythonhosted.org/packages/2b/53/2d8a94277d3b1781a37bddb92b4e13bbbcff37debc8bdf5179fe3c392f7e/easyofd-20260427-py3-none-any.whl",
+  "wheel_sha256": "64b97526e307ab9a335202afeea10c3d419f64ca73e4aa07977f745a6bbae0cd",
+  "license_sha256": "a98a75b65fafdb9cf1aaee945baed95344911d978dc1a3879598b3796bcf6045",
+  "license": "Apache-2.0"
+}

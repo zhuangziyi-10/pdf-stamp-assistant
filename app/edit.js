@@ -2,7 +2,16 @@ on('add',async()=>cutout(await call('image')))
 on('cut',()=>cutout({...m()},true))
 on('png',async()=>{let p=await call('saveimg',m().src);if(p)note('已保存 '+p)})
 async function dropInputs(paths){
- if(busy||modal.open||loading||preparing)return
+ if(busy||loading||preparing)return
+ if(modal.open){
+  if(currentTool!=='stampTools'){
+   const receive=modal.querySelector('.suite')?.receive
+   if(receive)await receive(paths)
+   else note('请先返回文件选择页面再拖入文件')
+  }
+  return
+ }
+ if(window.officeDrop?.(paths))return
  let files=paths.filter(v=>/\.pdf$/i.test(v))
  if(files.length&&!await load(files))return
  let img=paths.find(v=>/\.(tiff?|jpe?g|png|bmp|webp|gif|svg)$/i.test(v))
@@ -11,8 +20,10 @@ async function dropInputs(paths){
 async function lock(){
  if(busy||preparing)return
  await call('lock');library=[];cert='';pending=false;hideMenu()
- if(modal.open)modal.close()
- modal.innerHTML=''
+ if(currentTool==='stampTools'){
+  if(modal.open)modal.close()
+  modal.innerHTML=''
+ }
  function clear(a){return a.filter(v=>!v.private)}
  marks=clear(marks);sel=marks.length-1;undo=[];redo=[]
  if(common)common=clear(common)

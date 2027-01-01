@@ -1,45 +1,42 @@
-![PDF 盖章助手 · SealDesk](docs/banner.png)
+# 全能办公助手 V2.0 · PDF Stamp Assistant
 
-<p align="center">
-  <img alt="V1.2" src="https://img.shields.io/badge/SealDesk-v1.2-00756a?style=flat-square">
-  <img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-2463A1?style=flat-square">
-  <img alt="AGPL 3.0" src="https://img.shields.io/badge/License-AGPL_3.0-00756a?style=flat-square">
-</p>
+[English](README.en.md) · Windows x64 · [AGPL-3.0](LICENSE)
 
-<p align="center"><b>把印章放到 PDF 上，先试盖，再批量导出。</b><br>文件在 Windows 本机处理，无需上传。</p>
+> V2.0 beta 公开源码版；V1.2 历史保留。本次不提供独立 Windows 安装包，功能代码未删减。参阅 [发布范围](PUBLICATION.md) 和 [第三方许可](THIRD_PARTY.md)。
 
-<p align="center"><a href="#start">快速上手</a>　·　<a href="使用说明.md">使用手册</a>　·　<a href="源码说明.md">构建指南</a>　·　<a href="README.en.md">English</a></p>
+本地桌面办公工具，提供五个独立工作区：
 
-![从印章去底到批量预览的操作演示](docs/demo.gif)
+| 工作区 | 实际功能 |
+|---|---|
+| PDF 盖章 | 图片抠图、放置与定位、逐页/批量预览、印章库、证书数字签名 |
+| 格式转换 | PDF、Word、Excel、图片、OFD、CSV 的支持格式转换；不是任意格式互转 |
+| 表格图片 | XLSX 图片按编号提取与回填，预览后另存 |
+| PDF 工具 | 页面管理、图片提取、文字/图片水印及页码 |
+| 扫描识别 | 本机 OCR，将文字与表格导出为可编辑文档；需复核关键字段 |
 
-*演示使用虚构表单和模拟后端。查看静态图：[去底](docs/cutout.png) · [定位](docs/workspace.png) · [批量预览](docs/batch.png) · [逐页核对](docs/review.png)*
+不提供 PPT 转换。办公文件的部分转换需要本机 WPS，部分路径可选择 Microsoft Office。外部软件可能联网，首次调用有提示，也可在“联网与权限”禁用；不承诺所有流程绝对离线。
 
-<a id="start"></a>
+![实际 Qt 桌面界面：格式转换空白页，无业务资料](docs/v2-conversion.png)
 
-## 第一次盖章
+这是真实 V2.0 界面截图；旧版模拟后端 GIF 不作为本版本实测证据。
 
-已有 Windows x64 分发包的用户，解压完整文件夹后运行 `SealDesk.exe`。从 GitHub 下载的源码需按下方步骤启动。
+## 安装与使用
 
-1. **打开 PDF**，点击「导入印章」。白底红章可选「红章净底」，用原 PDF 试盖，检查底下的文字是否清晰。
-2. **拖动到盖章处**，在右侧输入实际宽度。比如章宽 40 毫米，就填 `40` 并锁定比例。
-3. **选择页码并导出**。单份用「导出 PDF」，多份从「批量预览」进入，点击缩略图逐页核对后再确认。
+本次请下载 GitHub 的源码归档，解压后按下方“源码与许可”安装固定依赖并启动。**没有可公开分发的独立 EXE 安装包**；二进制的 Qt/Chromium 对应源码与全部随附资源审查尚未闭环，不能上传内部验收包替代。源码支持的五页功能均保留。
 
-| 遇到的情况 | 可以这样做 |
-| --- | --- |
-| 不同文件的纸张大小不一 | 勾选「距右定位」和「距下定位」，让印章与右下角保持相同距离 |
-| 只想盖最后一页或指定几页 | 在「盖章范围」选最后一页、倒数第 N 页或指定页码 |
-| 经常处理同一版式 | 保存盖章模板，下一次载入后复核位置 |
-| 只有一份文件需要挪章 | 在批量预览中对该文件选择「查看与调整」 |
+盖章：打开 PDF → 导入已获授权的印章 → 检查尺寸、位置与范围 → 预览 → 另存副本。OCR、OFD、复杂表格和字体应对照原件复核；样本测试不保证所有文档一致。
 
-## 图片盖章与数字签章
+**图片盖章**只添加可见图案，不提供密码学验签。**数字签名**使用含私钥的 P12/PFX 证书；自签名测试证书不能证明机构授权，是否被接收方信任需另行核实。
 
-**图片盖章**只添加可见图案。需要验签时，选择**数字签章**并使用含私钥的 P12/PFX 证书。测试用自签名证书不能证明单位授权。请仅使用已获授权的印章和证书。
+操作记录默认开启，可能以未加密形式记录文件名、印章名；可关闭并清空。请阅读[使用说明](使用说明.md)。
 
-> **本地记录**默认开启，最近 500 条记录以未加密形式保存在本机，可能包含文件名和印章名。可在「操作记录」中关闭并清空旧记录。详见[隐私说明](使用说明.md#本地记录与隐私)。
+## 内存验证范围
 
-## 从源码启动
+同一 Windows 电脑、虚构 PDF 样本、两轮进程树 Private Bytes 采样：浏览后稳定占用下降 **33.3%**，批处理采样峰值下降 **25.6%**，空闲基本不变。不是所有机器、文档或外部 Office 进程的通用降幅；模拟 DPI 验证不是多台实体显示器验证。
 
-使用 Windows x64 和 Python 3.12，在仓库根目录打开 PowerShell。首次安装依赖需要联网。
+## 源码与许可
+
+Windows x64、Python 3.12：
 
 ```powershell
 python -m venv .venv
@@ -47,17 +44,6 @@ python -m venv .venv
 .\.venv\Scripts\python.exe app\main.py
 ```
 
-运行 `./build.ps1` 打包，启动文件位于 `dist/SealDesk/SealDesk.exe`。分发时请保留整个运行目录并附上相应许可和源码。
+首次安装依赖需要联网。构建与支持边界见[源码说明](源码说明.md)及[测试报告](测试报告.md)。
 
-## 文档
-
-- [使用说明](使用说明.md)
-- [源码结构与测试方法](源码说明.md)
-- [V1.2 原交付测试报告](测试报告.md)
-
-报告记录原交付环境中的结果。请使用虚构样本复测，提交问题时不要上传真实印章、合同或证书私钥。
-
-## 来源与许可
-
-本版本新增源码采用 [AGPL-3.0](LICENSE)。感谢 philippebaque 的 [SignPDF](https://github.com/philippebaque/SignPDF)。原始代码保留 [MIT 许可](SignPDF/LICENSE)，基线位于 SignPDF 目录。其他组件沿用各自许可，详见 [第三方许可](PDF盖章助手V1.2/第三方许可/)。
-
+本项目源码按 [AGPL-3.0](LICENSE) 提供。基于 MIT 许可的 [SignPDF](https://github.com/philippebaque/SignPDF)；第三方组件各遵其许可，不能把 AGPL 当成所有依赖的统一许可。固定版本、完整许可快照与模型来源见 [THIRD_PARTY.md](THIRD_PARTY.md)。发布包须包含对应许可与可获得的对应源码。无担保；仅使用获授权的文件、印章和证书。

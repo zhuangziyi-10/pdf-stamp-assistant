@@ -89,6 +89,9 @@ try:
     assert js("$('method').value==='red'")
     js("$('method').value='paper';$('method').dispatchEvent(new Event('change'))")
     assert js("$('preview').getContext('2d').getImageData(890,1500,1,1).data[3]")>180
+    # The change from red to paper repaints both previews. Finish that frame
+    # before measuring the held pointer. No gesture frames are excluded.
+    QTest.qWait(520)
     js("""window.edits=0;window.trialWrites=0;window.eventsQA=0
       $('strength').addEventListener('input',()=>window.eventsQA++)
       const qaPut=CanvasRenderingContext2D.prototype.putImageData
@@ -111,14 +114,15 @@ try:
     assert js("$('preview').getContext('2d').getImageData(890,1500,1,1).data[3]")==0
     assert result['strength']==[1,1,1,1]
     js("$('apply').click()")
-    QTest.qWait(250)
+    until("!!$('sheet').dataset.key && all('img.mini').filter(i=>i.src).every(i=>i.complete) && $('sample').complete")
+    QTest.qWait(850)
     js("""window.sideWrites=0
       new MutationObserver(q=>window.sideWrites+=q.length).observe($('thumbs'),{childList:true,subtree:true,attributes:true})""")
-    regions=[(8,2,1110,41),(4,105,128,397),(872,62,225,90)]
+    regions=[(8,2,1110,41),ownArea('thumbs'),ownArea('stampActions')]
     for id in ['r','a']:
         result[id]=sliderGesture(id,.64)
         assert js("m()['"+id+"']===+$('"+id+"').value")
-        assert result[id]==[1,1,1]
+        assert result[id]==[1,1,1],(id,result[id])
     result['angle']=js('m().r')
     result['opacity']=js('m().a')
     assert result['angle']>10 and 45<result['opacity']<85
@@ -129,5 +133,6 @@ try:
     (out/'report.json').write_text(json.dumps(result,ensure_ascii=False,indent=2),encoding='utf8')
     print('SLIDER PASS',result)
 finally:
+    win.allowed=True
     win.close()
     app.quit()
